@@ -14,11 +14,12 @@ jobs:
 
       - name: Unzip source archive in repo
         run: |
+          ls -la
           mkdir -p src_build
           unzip -o nuclear-expansion-1.21.1-source.zip -d src_build
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -30,7 +31,7 @@ jobs:
 
       - name: Build Fabric mod jar
         working-directory: src_build
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --stacktrace
 
       - name: Package jar into NuclearExpansion_v1.0.0.jar.zip
         run: |
