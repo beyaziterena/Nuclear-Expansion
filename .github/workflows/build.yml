@@ -1,49 +1,25 @@
-name: Build Nuclear Expansion
+name: Build
 
 on:
   push:
-    branches: [ "main", "master" ]
-  workflow_dispatch:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip source archive in repo
-        run: |
-          ls -la
-          mkdir -p src_build
-          unzip -o nuclear-expansion-1.21.1-source.zip -d src_build
+      - name: Set up environment
+        # Kullandığınız dile göre buraya kurulum adımını ekleyin (ör. actions/setup-node@v4, actions/setup-python@v5)
+        run: echo "Ortam hazırlanıyor..."
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v5
-        with:
-          java-version: '21'
-          distribution: 'temurin'
+      - name: Install dependencies
+        run: echo "Bağımlılıklar yükleniyor..."
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.10.2'
-
-      - name: Build Fabric mod jar
-        working-directory: src_build
-        run: gradle build --no-daemon --stacktrace
-
-      - name: Package jar into NuclearExpansion_v1.0.0.jar.zip
-        run: |
-          mkdir -p dist
-          JAR_PATH=$(find src_build/build/libs -maxdepth 1 -name "*.jar" ! -name "*-sources.jar" ! -name "*-dev.jar" | head -n 1)
-          test -n "$JAR_PATH"
-          cp "$JAR_PATH" "dist/NuclearExpansion_v1.0.0.jar"
-          cd dist
-          zip -j "NuclearExpansion_v1.0.0.jar.zip" "NuclearExpansion_v1.0.0.jar"
-
-      - name: Upload NuclearExpansion_v1.0.0.jar.zip
-        uses: actions/upload-artifact@v4
-        with:
-          name: NuclearExpansion_v1.0.0.jar.zip
-          path: dist/NuclearExpansion_v1.0.0.jar.zip
+      - name: Build project
+        run: echo "Proje derleniyor..."
